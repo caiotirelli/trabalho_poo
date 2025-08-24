@@ -1,0 +1,123 @@
+@startuml
+
+class Imovel {
+    - id: int
+    - endereco: String
+    - tipo: String
+    - quartos: int
+    - banheiros: int
+    - area: double
+    - valorAluguelSugerido: double
+    - disponivel: boolean
+    + Imovel(id: int, endereco: String, tipo: String, quartos: int, banheiros: int, area: double, valorAluguelSugerido: double, disponivel: boolean)
+    + Imovel(endereco: String, tipo: String, quartos: int, banheiros: int, area: double, valorAluguelSugerido: double, disponivel: boolean)
+    + getId(): int
+    + setEndereco(endereco: String): void
+    + getEndereco(): String
+    + setTipo(tipo: String): void
+    + getTipo(): String
+    + setQuartos(quartos: int): void
+    + getQuartos(): int
+    + setBanheiros(banheiros: int): void
+    + getBanheiros(): int
+    + setArea(area: double): void
+    + getArea(): double
+    + setValorAluguelSugerido(valorAluguelSugerido: double): void
+    + getValorAluguelSugerido(): double
+    + setDisponivel(disponivel: boolean): void
+    + isDisponivel(): boolean
+}
+
+class Cliente {
+    - id: int
+    - nome: String
+    - cpf: String
+    - telefone: String
+    - email: String
+    + Cliente(id: int, nome: String, cpf: String, telefone: String, email: String)
+    + Cliente(nome: String, cpf: String, telefone: String, email: String)
+    + getId(): int
+    + setNome(nome: String): void
+    + getNome(): String
+    + setCpf(cpf: String): void
+    + getCpf(): String
+    + setTelefone(telefone: String): void
+    + getTelefone(): String
+    + setEmail(email: String): void
+    + getEmail(): String
+}
+
+class Contrato {
+    - id: int
+    - idImovel: int
+    - idCliente: int
+    - dataInicio: String
+    - dataFim: String
+    - valorAluguel: double
+    - ativo: boolean
+    + Contrato(id: int, idImovel: int, idCliente: int, dataInicio: String, dataFim: String, valorAluguel: double, ativo: boolean)
+    + Contrato(idImovel: int, idCliente: int, dataInicio: String, dataFim: String, valorAluguel: double, ativo: boolean)
+    + getId(): int
+    + setIdImovel(idImovel: int): void
+    + getIdImovel(): int
+    + setIdCliente(idCliente: int): void
+    + getIdCliente(): int
+    + setDataInicio(dataInicio: String): void
+    + getDataInicio(): String
+    + setDataFim(dataFim: String): void
+    + getDataFim(): String
+    + setValorAluguel(valorAluguel: double): void
+    + getValorAluguel(): double
+    + setAtivo(ativo: boolean): void
+    + isAtivo(): boolean
+}
+
+class ImovelDAO {
+    + create(imovel: Imovel): void
+    + readAll(): List<Imovel>
+    + readAvailable(): List<Imovel>
+    + update(imovel: Imovel): void
+    + delete(id: int): void
+}
+
+class ClienteDAO {
+    + create(cliente: Cliente): void
+    + readAll(): List<Cliente>
+    + update(cliente: Cliente): void
+    + delete(id: int): void
+    + findById(id: int): Cliente
+}
+
+class ContratoDAO {
+    + create(contrato: Contrato): void
+    + readAll(): List<Contrato>
+    + readActive(): List<Contrato>
+    + readExpiringIn30Days(): List<Contrato>
+    + update(contrato: Contrato): void
+    + delete(id: int): void
+}
+
+class DatabaseUtil {
+    + getConnection(): Connection
+    + createTables(): void
+}
+
+class Main {
+    + main(args: String[]): void
+}
+
+Imovel -- ImovelDAO
+Cliente -- ClienteDAO
+Contrato -- ContratoDAO
+
+ImovelDAO ..> Imovel
+ClienteDAO ..> Cliente
+ContratoDAO ..> Contrato
+
+Main ..> ImovelDAO
+Main ..> ClienteDAO
+Main ..> ContratoDAO
+Main ..> DatabaseUtil
+
+@enduml
+
